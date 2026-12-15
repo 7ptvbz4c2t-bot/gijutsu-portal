@@ -177,11 +177,17 @@
         }
         return 4.0;
       },
-      gong: function () {             // 低い「ゴーン」
-        tone(110, 0, 4.0, "sine", 0.6);
-        tone(164.8, 0, 3.0, "sine", 0.3);
-        tone(277.2, 0, 1.6, "triangle", 0.12);
-        return 4.0;
+      gong: function () {             // 「ゴーン」を2回
+        // 低い音だけだとタブレットやノートPCのスピーカーでは聞こえないため、
+        // ゴングらしい倍音（500〜1500Hz）を重ねて、小さなスピーカーでも聞こえるようにしている
+        var parts = [
+          [147, 4.5, 0.22], [294, 4.0, 0.14], [441, 3.6, 0.20], [444, 3.6, 0.10],
+          [587, 3.2, 0.18], [805, 2.6, 0.13], [1102, 1.9, 0.09], [1490, 1.3, 0.06]
+        ];
+        [0, 2.2].forEach(function (at) {
+          parts.forEach(function (p) { tone(p[0], at, p[1], "sine", p[2]); });
+        });
+        return 6.7;
       }
     };
     function playEnd() { (SOUNDS[typeSel.value] || SOUNDS.chime)(); }
