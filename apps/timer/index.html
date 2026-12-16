@@ -12,106 +12,99 @@
     * { box-sizing: border-box; }
     html, body { height: 100%; }
     body { margin: 0; background: var(--bg); color: var(--text); font-family: "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif; }
-    main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 16px; }
+    main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 16px; }
     .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
-    .time { font-size: min(26vw, 38vh); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: .02em; }
+    .time { font-size: min(28vw, 42vh); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: .02em; }
     .time.is-done { color: var(--alert); animation: blink 1s steps(2) infinite; }
     @keyframes blink { 50% { opacity: .25; } }
 
-    .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; }
-    button, select { font: inherit; font-size: 1.05rem; min-height: 48px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); cursor: pointer; }
-    button:hover { background: var(--accent-soft); }
-    button.primary { background: var(--accent); color: #fff; min-width: 150px; font-size: 1.2rem; }
-    button.primary:hover { filter: brightness(1.12); }
-    button:disabled, input:disabled { opacity: .45; cursor: not-allowed; }
+    /* 時間の入力（止まっているときだけ表示） */
+    .set { display: flex; align-items: center; gap: 8px; font-size: 1.4rem; }
+    .set input { width: 3.6em; font: inherit; font-size: 1.8rem; text-align: center; padding: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-variant-numeric: tabular-nums; }
+    .set[hidden] { display: none; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+    button, select { font: inherit; cursor: pointer; }
+    .btn { font-size: 1.3rem; min-height: 56px; min-width: 160px; padding: 8px 24px; border-radius: 10px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); }
+    .btn:hover { background: var(--accent-soft); }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { filter: brightness(1.12); }
+
+    /* 小さな操作（音・設定・全画面） */
+    .sub { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+    .sub button { font-size: 1rem; min-height: 44px; padding: 6px 14px; border: none; border-radius: 8px; background: transparent; color: var(--muted); }
+    .sub button:hover { background: rgba(0,0,0,.05); }
+    .sub #soundToggle[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+
+    /* 設定パネル（ふだんは閉じている） */
+    .settings { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 12px; }
+    .settings[hidden] { display: none; }
+    .settings label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+    .settings select, .settings .small { font-size: 1rem; min-height: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface); color: var(--accent); }
+    .settings input[type="range"] { width: 160px; accent-color: var(--accent); }
+    .settings input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); }
+
     :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-    .panel { width: 100%; max-width: 760px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 12px; }
-    .panel h2 { margin: 0; font-size: 1rem; color: var(--muted); }
-
-    .set { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1.3rem; }
-    .set input { width: 4.2em; font: inherit; font-size: 1.6rem; text-align: center; padding: 6px; border: 1px solid var(--line); border-radius: 8px; font-variant-numeric: tabular-nums; }
-
-    .sound-toggle[aria-pressed="true"] { background: var(--accent); color: #fff; }
-    .sound-toggle[aria-pressed="false"] { border-color: var(--muted); color: var(--muted); }
-    .vol { display: flex; align-items: center; gap: 8px; color: var(--muted); }
-    .vol input { accent-color: var(--accent); }
-    .vol input[type="range"] { width: 140px; }
-    .vol input[type="checkbox"] { width: 22px; height: 22px; }
-    .hint { color: var(--muted); font-size: .9rem; margin: 0; text-align: center; }
-
-    /* 全画面のときは、時間と操作ボタンだけを大きく見せる */
-    :fullscreen .panel, :fullscreen .hint { display: none; }
-    :fullscreen .time { font-size: min(30vw, 60vh); }
+    /* 全画面のときは時間とスタート／リセットだけ */
+    :fullscreen .sub, :fullscreen .settings, :fullscreen .set { display: none; }
+    :fullscreen .time { font-size: min(30vw, 62vh); }
   </style>
 </head>
 <body>
   <main>
-    <h1>授業用タイマー</h1>
+    <h1 class="visually-hidden">授業用タイマー</h1>
     <div class="time" id="time" role="timer" aria-live="off">05:00</div>
 
-    <div class="row">
-      <button type="button" class="primary" id="start">スタート</button>
-      <button type="button" id="reset">リセット</button>
-      <button type="button" id="full">全画面</button>
+    <div class="set" id="set">
+      <input id="min" type="number" inputmode="numeric" min="0" max="99" value="5" aria-label="分">
+      <span>分</span>
+      <input id="sec" type="number" inputmode="numeric" min="0" max="59" value="0" aria-label="秒">
+      <span>秒</span>
     </div>
 
-    <section class="panel" aria-labelledby="h-time">
-      <h2 id="h-time">時間の設定</h2>
-      <div class="set">
-        <label for="min" class="visually-hidden">分</label>
-        <input id="min" type="number" inputmode="numeric" min="0" max="99" value="5" aria-label="分">
-        <span>分</span>
-        <input id="sec" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" aria-label="秒">
-        <span>秒</span>
-      </div>
-      <div class="row" aria-label="時間を足す・引く">
-        <button type="button" data-add="10">＋10秒</button>
-        <button type="button" data-add="30">＋30秒</button>
-        <button type="button" data-add="60">＋1分</button>
-        <button type="button" data-add="300">＋5分</button>
-        <button type="button" data-add="-10">−10秒</button>
-        <button type="button" data-add="-60">−1分</button>
-      </div>
-      <div class="row" aria-label="よく使う時間">
-        <button type="button" data-preset="30">30秒</button>
-        <button type="button" data-preset="60">1分</button>
-        <button type="button" data-preset="180">3分</button>
-        <button type="button" data-preset="300">5分</button>
-        <button type="button" data-preset="600">10分</button>
-        <button type="button" data-preset="900">15分</button>
-      </div>
-    </section>
+    <div class="row">
+      <button type="button" class="btn primary" id="start">スタート</button>
+      <button type="button" class="btn" id="reset">リセット</button>
+    </div>
 
-    <section class="panel" aria-labelledby="h-sound">
-      <h2 id="h-sound">音の設定</h2>
+    <div class="sub">
+      <button type="button" id="soundToggle" aria-pressed="true">🔔 音：オン</button>
+      <button type="button" id="settingsBtn" aria-expanded="false" aria-controls="settings">⚙ 音の設定</button>
+      <button type="button" id="full">⛶ 全画面</button>
+    </div>
+
+    <section class="settings" id="settings" hidden aria-label="音の設定">
       <div class="row">
-        <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true">🔔 音：オン</button>
-        <label for="soundType" class="visually-hidden">終了の音</label>
-        <select id="soundType" aria-label="終了の音">
-          <option value="chime">チャイム</option>
-          <option value="beep">ピピピ</option>
-          <option value="bell">ベル</option>
-          <option value="gong">ゴング</option>
-        </select>
-        <button type="button" id="preview">試し聞き</button>
-        <label class="vol">音量
-          <input id="volume" type="range" min="0" max="100" value="70">
+        <label>終了の音
+          <select id="soundType">
+            <option value="chime">チャイム</option>
+            <option value="beep">ピピピ</option>
+            <option value="bell">ベル</option>
+            <option value="gong">ゴング</option>
+          </select>
         </label>
+        <button type="button" class="small" id="preview">▶ 試し聞き</button>
       </div>
       <div class="row">
-        <label class="vol"><input type="checkbox" id="warn"> 残り1分・残り10秒で短く知らせる</label>
+        <label>音量 <input id="volume" type="range" min="0" max="100" value="70"></label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="warn"> 残り1分・残り10秒で短く知らせる</label>
       </div>
     </section>
-
-    <p class="hint">スペースキーでスタート／一時停止。時間になると数字が点滅し、音がオンなら音が鳴ります。鳴っている音は画面をクリックすると止まります。</p>
   </main>
 
   <script>
   (function () {
     "use strict";
+
+    var $ = function (id) { return document.getElementById(id); };
+    var timeEl = $("time"), startBtn = $("start"), setBox = $("set");
+    var minIn = $("min"), secIn = $("sec");
+    var soundBtn = $("soundToggle"), typeSel = $("soundType"), volSlider = $("volume"), warnBox = $("warn");
+    var MAX = 99 * 60 + 59;
 
     // ===== 設定の保存（この端末のブラウザにだけ保存される） =====
     var STORE_KEY = "gijutsu-timer-settings";
@@ -153,21 +146,20 @@
       osc.connect(g); g.connect(master);
       osc.start(t); osc.stop(t + dur + 0.05);
       playing.push(osc);
-      osc.onended = function () { playing.splice(playing.indexOf(osc), 1); };
+      osc.onended = function () { var i = playing.indexOf(osc); if (i >= 0) playing.splice(i, 1); };
     }
     // 音の種類。新しい音を足すときは、ここに1つ追加し、上の <select> に <option> を足す
     var SOUNDS = {
       chime: function () {            // 学校のチャイム風（ミ ド レ ソ ／ ソ レ ミ ド）
         var E = 659.3, C = 523.3, D = 587.3, G = 392.0;
         [E, C, D, G, G, D, E, C].forEach(function (f, i) {
-          tone(f, i * 0.6 + (i >= 4 ? 0.4 : 0), 1.6, "sine", 0.45);
-          tone(f * 2, i * 0.6 + (i >= 4 ? 0.4 : 0), 0.8, "sine", 0.08);
+          var at = i * 0.6 + (i >= 4 ? 0.4 : 0);
+          tone(f, at, 1.6, "sine", 0.45);
+          tone(f * 2, at, 0.8, "sine", 0.08);
         });
-        return 5.8;
       },
       beep: function () {             // ピピピ、ピピピ、ピピピ
         for (var r = 0; r < 3; r++) for (var i = 0; i < 3; i++) tone(1046.5, r * 1.0 + i * 0.16, 0.11, "square", 0.18);
-        return 3.0;
       },
       bell: function () {             // 「チーン」を3回
         for (var r = 0; r < 3; r++) {
@@ -175,7 +167,6 @@
           tone(1975.5, r * 1.3, 0.9, "sine", 0.12);
           tone(3136.0, r * 1.3, 0.4, "sine", 0.05);
         }
-        return 4.0;
       },
       gong: function () {             // 「ゴーン」を2回
         // 低い音だけだとタブレットやノートPCのスピーカーでは聞こえないため、
@@ -187,7 +178,6 @@
         [0, 2.2].forEach(function (at) {
           parts.forEach(function (p) { tone(p[0], at, p[1], "sine", p[2]); });
         });
-        return 6.7;
       }
     };
     function playEnd() { (SOUNDS[typeSel.value] || SOUNDS.chime)(); }
@@ -198,25 +188,16 @@
     }
 
     // ===== タイマー本体 =====
-    var timeEl = document.getElementById("time");
-    var startBtn = document.getElementById("start");
-    var minIn = document.getElementById("min"), secIn = document.getElementById("sec");
-    var soundBtn = document.getElementById("soundToggle");
-    var typeSel = document.getElementById("soundType");
-    var volSlider = document.getElementById("volume");
-    var warnBox = document.getElementById("warn");
-    var MAX = 99 * 60 + 59;
+    function clamp(s) { s = Math.round(+s || 0); return Math.max(0, Math.min(MAX, s)); }
 
     var saved = load();
     var setSec = clamp(saved.setSec != null ? saved.setSec : 300);
-    var remain = setSec, endAt = 0, ticker = null, paused = false;
+    var remain = setSec, endAt = 0, ticker = null, paused = false, warned = {};
     var soundOn = saved.sound !== false;
     if (saved.type && SOUNDS[saved.type]) typeSel.value = saved.type;
     if (saved.volume != null) volSlider.value = saved.volume;
     warnBox.checked = !!saved.warn;
-    var warned = {};
 
-    function clamp(s) { s = Math.round(+s || 0); return Math.max(0, Math.min(MAX, s)); }
     function fmt(s) {
       s = Math.max(0, Math.ceil(s - 1e-6));
       return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
@@ -226,9 +207,7 @@
       timeEl.classList.toggle("is-done", remain <= 0 && setSec > 0);
       document.title = (ticker ? fmt(remain) + " - " : "") + "授業用タイマー";
       startBtn.textContent = ticker ? "一時停止" : (paused ? "再開" : "スタート");
-      var running = !!ticker;
-      minIn.disabled = secIn.disabled = running;
-      document.querySelectorAll("[data-preset]").forEach(function (b) { b.disabled = running; });
+      setBox.hidden = !!ticker || paused;      // 動いている間・一時停止中は入力欄を隠す
       soundBtn.setAttribute("aria-pressed", String(soundOn));
       soundBtn.textContent = soundOn ? "🔔 音：オン" : "🔕 音：オフ";
     }
@@ -237,9 +216,8 @@
       secIn.value = setSec % 60;
     }
     function setTime(s) {
-      stop(); stopSound(); paused = false;
+      stop(); stopSound(); paused = false; warned = {};
       setSec = remain = clamp(s);
-      warned = {};
       syncInputs(); draw(); save();
     }
 
@@ -271,61 +249,45 @@
     }
 
     startBtn.addEventListener("click", toggle);
-    document.getElementById("reset").addEventListener("click", function () {
+    $("reset").addEventListener("click", function () {
       stop(); stopSound(); paused = false; remain = setSec; warned = {}; draw();
     });
 
-    // 分・秒を直接入力
+    // 分・秒の入力（秒に 90 などを入れても 1分30秒 に直す）
     function fromInputs() {
       var m = Math.max(0, Math.min(99, Math.floor(+minIn.value || 0)));
       var s = Math.max(0, Math.floor(+secIn.value || 0));
-      setTime(m * 60 + s);           // 秒に 90 などを入れても 1分30秒 に直す
+      setTime(m * 60 + s);
     }
     minIn.addEventListener("change", fromInputs);
     secIn.addEventListener("change", fromInputs);
-
-    // ＋／−ボタン（動いている途中でも使える）
-    document.querySelectorAll("[data-add]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var d = +b.getAttribute("data-add");
-        if (ticker) {
-          endAt = Math.min(endAt + d * 1000, Date.now() + MAX * 1000);
-          tick();
-          return;
-        }
-        if (paused) {
-          // 一時停止中：残り時間だけを変える（リセットすると元の設定時間に戻る）
-          remain = Math.max(0, Math.min(MAX, Math.ceil(remain) + d));
-          if (remain <= 0) paused = false;
-          draw();
-          return;
-        }
-        // 終わった後に＋を押したら「あと〇分」として新しく設定する
-        setTime(remain <= 0 && d > 0 ? d : setSec + d);
-      });
-    });
-    document.querySelectorAll("[data-preset]").forEach(function (b) {
-      b.addEventListener("click", function () { setTime(+b.getAttribute("data-preset")); });
+    [minIn, secIn].forEach(function (el) {
+      el.addEventListener("keydown", function (e) { if (e.key === "Enter") { fromInputs(); el.blur(); } });
     });
 
-    // 音の設定
+    // 音のオン・オフと設定
     soundBtn.addEventListener("click", function () {
       soundOn = !soundOn;
       if (!soundOn) stopSound();
       draw(); save();
     });
+    $("settingsBtn").addEventListener("click", function () {
+      var panel = $("settings"), open = panel.hidden;
+      panel.hidden = !open;
+      this.setAttribute("aria-expanded", String(open));
+    });
     typeSel.addEventListener("change", save);
     volSlider.addEventListener("input", function () { if (master) master.gain.value = Math.pow(+volSlider.value / 100, 2); });
     volSlider.addEventListener("change", save);
     warnBox.addEventListener("change", save);
-    document.getElementById("preview").addEventListener("click", function () { stopSound(); playEnd(); });
+    $("preview").addEventListener("click", function () { stopSound(); playEnd(); });
 
     // 鳴っている終了音は、画面のどこかを押すと止まる
     document.addEventListener("pointerdown", function (e) {
       if (remain <= 0 && playing.length && e.target.id !== "preview") stopSound();
     });
 
-    document.getElementById("full").addEventListener("click", function () {
+    $("full").addEventListener("click", function () {
       if (document.fullscreenElement) document.exitFullscreen();
       else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
     });
