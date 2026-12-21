@@ -35,6 +35,20 @@
     "url": "https://makecode.microbit.org/"
   },
   {
+    "name": "上手にネットと付き合おう！（総務省）",
+    "description": "インターネットトラブル事例集、SNSでの誹謗中傷、偽・誤情報など。情報モラルの授業に。",
+    "unit": "D",
+    "type": "site",
+    "url": "https://www.soumu.go.jp/use_the_internet_wisely/"
+  },
+  {
+    "name": "#今こそ考えよう情報モラルセキュリティ（IPA）",
+    "description": "生徒向けの無料オンライン学習ツールと、中高生向けのセキュリティ動画がある。",
+    "unit": "D",
+    "type": "site",
+    "url": "https://www.ipa.go.jp/security/imakoso/"
+  },
+  {
     "name": "PhET 回路キット（直流）",
     "description": "電池・抵抗・電球をつないで、電流や電圧の様子を画面上で確かめられる。",
     "unit": "C",
@@ -42,10 +56,38 @@
     "url": "https://phet.colorado.edu/ja/simulations/circuit-construction-kit-dc"
   },
   {
+    "name": "PhET 発電機",
+    "description": "水車で発電機を回し、電気がつくられる様子を画面上で確かめられる。",
+    "unit": "C",
+    "type": "site",
+    "url": "https://phet.colorado.edu/ja/simulations/generator"
+  },
+  {
+    "name": "PhET ファラデーの法則",
+    "description": "磁石とコイルを動かして、電磁誘導で電流が生じる様子を確かめられる。",
+    "unit": "C",
+    "type": "site",
+    "url": "https://phet.colorado.edu/ja/simulation/faradays-law"
+  },
+  {
     "name": "Tinkercad",
     "description": "ブラウザで3Dモデルを作れる。製作品の構想や立体の表し方の学習に。",
     "unit": "A",
     "type": "site",
     "url": "https://www.tinkercad.com/"
+  },
+  {
+    "name": "ナスのつくりかた（農林水産省）",
+    "description": "苗の選び方、畑の準備、植えつけ、作型を図で説明している。果菜類の栽培計画に。",
+    "unit": "B",
+    "type": "site",
+    "url": "https://www.maff.go.jp/j/kids/agri/nasu/n02.html"
+  },
+  {
+    "name": "ジャガイモのつくりかた（農林水産省）",
+    "description": "種いもの準備から植えつけ、収穫・貯蔵までを順に説明している。",
+    "unit": "B",
+    "type": "site",
+    "url": "https://www.maff.go.jp/j/kids/agri/zyaga/z02.html"
   }
 ]
